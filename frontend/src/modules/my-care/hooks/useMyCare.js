@@ -21,14 +21,28 @@ export function useMyCare() {
     try {
       setLoading(true);
 
-      const [medicineData, recommendationData, labOrderData, appointmentData, prescriptionData] =
-        await Promise.all([
-          myCareService.getMedicineReminders(patient.id),
-          myCareService.getRecommendations(patient.id),
-          myCareService.getLabOrders(patient.id),
-          myCareService.getAppointments(),
-          myCareService.getPrescriptions(),
-        ]);
+   const safe = async (label, request) => {
+  try {
+    return await request();
+  } catch (error) {
+    console.warn(`My Care partial load failed: ${label}`, error?.response?.status);
+    return [];
+  }
+};
+
+const [
+  medicineData,
+  recommendationData,
+  labOrderData,
+  appointmentData,
+  prescriptionData,
+] = await Promise.all([
+  safe("medicine-reminders", () => myCareService.getMedicineReminders(patient.id)),
+safe("recommendations", () => myCareService.getRecommendations(patient.id)),
+safe("lab-orders", () => myCareService.getLabOrders(patient.id)),
+safe("appointments", () => myCareService.getAppointments()),
+safe("prescriptions", () => myCareService.getPrescriptions()),
+]);
 
       setMedicines(medicineData);
       setRecommendations(recommendationData);

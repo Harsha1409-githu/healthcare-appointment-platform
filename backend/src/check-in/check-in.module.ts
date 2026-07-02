@@ -12,7 +12,7 @@ import { Appointment } from '../appointment/appointment.entity';
     TypeOrmModule.forFeature([CheckIn, Appointment]),
 
     JwtModule.register({
-      secret: process.env.JWT_SECRET || 'secretKey',
+      secret: process.env.JWT_SECRET || 'doctor-platform-secret',
       signOptions: { expiresIn: '7d' },
     }),
   ],

@@ -13,7 +13,7 @@ import { MedicineReminder } from '../medicine-reminder/medicine-reminder.entity'
 @Module({
   imports: [
     JwtModule.register({
-      secret: process.env.JWT_SECRET || 'secretKey',
+      secret: process.env.JWT_SECRET || 'doctor-platform-secret',
       signOptions: {
         expiresIn: '1d',
       },

@@ -1,68 +1,96 @@
 import {
   ClipboardList,
   FlaskConical,
-  Search,
   ShieldCheck,
   Stethoscope,
-  X,
+  Syringe,
 } from "lucide-react";
 
 import PageHeader from "@/components/PageHeader";
-import { PatientRecommendationCard } from "@/modules/recommendation/components";
+import { EmptyState, SectionCard, SummaryCard } from "@/components/ui";
 import { usePatientRecommendations } from "@/modules/recommendation/hooks";
 
 const filters = [
   { label: "All", value: "ALL" },
-  { label: "Lab Tests", value: "LAB_TEST" },
+  { label: "Labs", value: "LAB_TEST" },
   { label: "Scans", value: "RADIOLOGY" },
   { label: "Referrals", value: "SPECIALIST" },
   { label: "Vaccines", value: "VACCINATION" },
 ];
 
+const config = {
+  LAB_TEST: {
+    icon: FlaskConical,
+    badge: "Labs",
+    action: "Book Tests",
+    to: "/patient/lab-tests",
+  },
+  RADIOLOGY: {
+    icon: ClipboardList,
+    badge: "Scan",
+    action: "Book Scan",
+    to: "/patient/radiology",
+  },
+  SPECIALIST: {
+    icon: Stethoscope,
+    badge: "Referral",
+    action: "Book Doctor",
+    to: "/doctors",
+  },
+  VACCINATION: {
+    icon: Syringe,
+    badge: "Vaccine",
+    action: "Book Vaccine",
+    to: "/patient/vaccinations",
+  },
+};
+
 export default function PatientRecommendationsPage() {
-  const {
-    patient,
-    filteredRecommendations,
-    loading,
-    typeFilter,
-    setTypeFilter,
-    stats,
-  } = usePatientRecommendations();
+ const {
+  careSummary,
+  loading,
+  typeFilter,
+  setTypeFilter,
+  stats,
+} = usePatientRecommendations();
 
   return (
     <main className="min-h-screen bg-[#f4f8fb] pb-28">
       <PageHeader
         title="Doctor Recommendations"
-        subtitle={`${filteredRecommendations.length} care actions`}
+        subtitle={`${stats.pending} pending action${
+          stats.pending === 1 ? "" : "s"
+        }`}
       />
 
       <div className="mx-auto max-w-md px-4">
-        <section className="rounded-3xl border border-slate-100 bg-white p-4 shadow-sm">
+        <SectionCard compact>
           <div className="flex items-center gap-3">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-50">
-              <ShieldCheck className="text-cyan-600" size={28} />
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-50">
+              <ShieldCheck className="text-cyan-600" size={22} />
             </div>
 
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-black text-cyan-700">CARE PLAN</p>
-              <h1 className="truncate text-xl font-black text-slate-950">
-                {patient?.fullName || "Patient"}
-              </h1>
-              <p className="truncate text-sm text-slate-500">
+              <p className="text-xs font-black text-cyan-700">CARE ACTIONS</p>
+              <h1 className="truncate text-lg font-black text-slate-950">
                 Doctor advised next steps
+              </h1>
+              <p className="text-xs font-semibold text-slate-500">
+                Complete recommended care.
               </p>
             </div>
-          </div>
 
-          <div className="mt-4 grid grid-cols-3 gap-2">
-            <MiniStat icon={ClipboardList} label="Total" value={stats.total} />
-            <MiniStat icon={FlaskConical} label="Labs" value={stats.lab} />
-            <MiniStat icon={Stethoscope} label="Pending" value={stats.pending} />
+            <div className="rounded-2xl bg-slate-50 px-3 py-2 text-center">
+              <p className="text-lg font-black text-slate-950">
+                {stats.pending}
+              </p>
+              <p className="text-[10px] font-black text-slate-500">Pending</p>
+            </div>
           </div>
-        </section>
+        </SectionCard>
 
-        <section className="sticky top-[72px] z-20 bg-[#f4f8fb]/95 py-3 backdrop-blur-md">
-          <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+        <div className="mt-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex gap-2">
             {filters.map((filter) => (
               <button
                 key={filter.value}
@@ -78,58 +106,48 @@ export default function PatientRecommendationsPage() {
               </button>
             ))}
           </div>
-        </section>
+        </div>
 
-        {loading ? (
-          <LoadingState />
-        ) : filteredRecommendations.length === 0 ? (
-          <EmptyState />
-        ) : (
-          <section className="space-y-3">
-            {filteredRecommendations.map((recommendation) => (
-              <PatientRecommendationCard
-  key={recommendation.id}
-  recommendation={recommendation}
-/>
-            ))}
-          </section>
-        )}
+        <section className="mt-3">
+          {loading ? (
+            <SectionCard>
+              <div className="py-8 text-center">
+                <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-cyan-600 border-t-transparent" />
+                <p className="mt-3 text-sm font-bold text-slate-500">
+                  Loading recommendations...
+                </p>
+              </div>
+            </SectionCard>
+          ) : careSummary.length === 0 ? (
+            <EmptyState
+              icon={ShieldCheck}
+              title="No recommendations"
+              description="Recommended tests, scans or referrals will appear here after consultation."
+            />
+          ) : (
+            <div className="space-y-3">
+           {careSummary.map((summary) => {
+  const meta = config[summary.service] || config.LAB_TEST;
+
+  return (
+    <SummaryCard
+      key={summary.service}
+      icon={meta.icon}
+      title={summary.title}
+      subtitle={summary.subtitle}
+      items={summary.items}
+      itemLimit={3}
+      status={summary.status}
+      badge={meta.badge}
+      actionLabel={summary.action}
+      to={summary.route}
+    />
+  );
+})}
+            </div>
+          )}
+        </section>
       </div>
     </main>
-  );
-}
-
-function MiniStat({ icon: Icon, label, value }) {
-  return (
-    <div className="rounded-2xl border border-slate-100 bg-slate-50 p-3 text-center">
-      <Icon className="mx-auto text-cyan-600" size={18} />
-      <p className="mt-1 text-sm font-black text-slate-950">{value}</p>
-      <p className="text-[10px] font-bold text-slate-500">{label}</p>
-    </div>
-  );
-}
-
-function LoadingState() {
-  return (
-    <div className="rounded-3xl border border-slate-100 bg-white p-8 text-center shadow-sm">
-      <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-cyan-600 border-t-transparent" />
-      <h3 className="mt-3 text-lg font-black text-slate-950">
-        Loading recommendations
-      </h3>
-    </div>
-  );
-}
-
-function EmptyState() {
-  return (
-    <div className="rounded-3xl border border-slate-100 bg-white p-8 text-center shadow-sm">
-      <ShieldCheck className="mx-auto mb-3 text-cyan-600" size={36} />
-      <h3 className="text-lg font-black text-slate-950">
-        No doctor recommendations
-      </h3>
-      <p className="mt-1 text-sm text-slate-500">
-        Recommended tests, scans or referrals will appear here after consultation.
-      </p>
-    </div>
   );
 }

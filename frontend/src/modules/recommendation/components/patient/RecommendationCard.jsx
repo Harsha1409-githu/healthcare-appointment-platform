@@ -1,65 +1,50 @@
-import { UserRound } from "lucide-react";
+import { FlaskConical, Pill, ScanLine, Stethoscope } from "lucide-react";
 
-import { getRecommendationConfig } from "@/modules/recommendation/utils";
-import {
-  RecommendationAction,
-  RecommendationCard as Card,
-  RecommendationHeader,
-  RecommendationItem,
-} from "@/modules/recommendation/components/common";
+import { SummaryCard } from "@/components/ui";
+
+const ICONS = {
+  LAB_TEST: FlaskConical,
+  RADIOLOGY: ScanLine,
+  MEDICINE: Pill,
+  REFERRAL: Stethoscope,
+};
+
+const BADGES = {
+  LAB_TEST: "Labs",
+  RADIOLOGY: "Scan",
+  MEDICINE: "Rx",
+  REFERRAL: "Referral",
+};
+
+const ACTIONS = {
+  LAB_TEST: "Book Tests",
+  RADIOLOGY: "Book Scan",
+  MEDICINE: "View Prescription",
+  REFERRAL: "Book Doctor",
+};
+
+const ROUTES = {
+  LAB_TEST: "/patient/lab-tests",
+  RADIOLOGY: "/patient/radiology",
+  MEDICINE: "/patient/prescriptions",
+  REFERRAL: "/doctors",
+};
 
 export default function RecommendationCard({ recommendation }) {
-  const config = getRecommendationConfig(recommendation.service);
-  const items = recommendation.items || [];
+  const service = recommendation.service || "LAB_TEST";
 
   return (
-    <Card>
-      <RecommendationHeader
-        icon={config.icon}
-        title={config.title}
-        date={recommendation.createdAt}
-        priority={recommendation.priority}
-        status={recommendation.status}
-      />
-
-      {recommendation.clinicalReason && (
-        <div className="mt-3 rounded-2xl bg-slate-50 border border-slate-100 p-3">
-          <p className="text-[10px] font-black uppercase text-slate-500">
-            Reason
-          </p>
-          <p className="mt-1 text-sm font-bold text-slate-800">
-            {recommendation.clinicalReason}
-          </p>
-        </div>
-      )}
-
-      {items.length > 0 && (
-        <div className="mt-3 space-y-2">
-          {items.map((item) => (
-            <RecommendationItem key={item.id || item.name} item={item} />
-          ))}
-        </div>
-      )}
-
-      {recommendation.notes && (
-        <div className="mt-3 rounded-2xl bg-cyan-50 border border-cyan-100 p-3">
-          <p className="text-[10px] font-black uppercase text-cyan-700">
-            Doctor Notes
-          </p>
-          <p className="mt-1 text-sm font-bold text-cyan-900">
-            {recommendation.notes}
-          </p>
-        </div>
-      )}
-
-      <div className="mt-4 flex items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-1 rounded-full bg-slate-50 px-3 py-1.5 text-xs font-black text-slate-600">
-          <UserRound size={13} />
-          {recommendation.status || "RECOMMENDED"}
-        </span>
-
-        <RecommendationAction to={config.route} label={config.action} />
-      </div>
-    </Card>
+    <SummaryCard
+      icon={ICONS[service] || FlaskConical}
+      title={recommendation.title}
+      subtitle={`${recommendation.items?.length || 0} ${
+        recommendation.items?.length === 1 ? "Item" : "Items"
+      } Recommended`}
+      items={recommendation.items || []}
+      badge={BADGES[service]}
+      status={recommendation.status}
+      actionLabel={ACTIONS[service] || "View"}
+      to={ROUTES[service] || "/patient/recommendations"}
+    />
   );
 }

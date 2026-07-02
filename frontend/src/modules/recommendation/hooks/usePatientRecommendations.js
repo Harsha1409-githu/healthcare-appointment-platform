@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
-
+import { groupRecommendations } from "@/modules/recommendation/utils";
 import { recommendationService } from "@/modules/recommendation/services";
+import {
+    buildCareSummary,
+} from "@/modules/recommendation/utils";
 
 export function usePatientRecommendations() {
   const patient =
@@ -52,11 +55,22 @@ export function usePatientRecommendations() {
     [recommendations]
   );
 
+  const groupedRecommendations = useMemo(
+  () => groupRecommendations(filteredRecommendations),
+  [filteredRecommendations]
+);
+
+const careSummary = useMemo(
+    () => buildCareSummary(groupedRecommendations),
+    [groupedRecommendations]
+);
+
   return {
     patient,
     selectedProfile,
 
     recommendations,
+    groupedRecommendations,
     filteredRecommendations,
     loading,
 
@@ -65,5 +79,6 @@ export function usePatientRecommendations() {
 
     stats,
     fetchRecommendations,
+    careSummary,
   };
 }

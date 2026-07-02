@@ -35,9 +35,9 @@ import { Consultation } from '../consultation/consultation.entity';
     ]),
 
     JwtModule.register({
-      secret: process.env.JWT_SECRET || 'secretKey',
-      signOptions: { expiresIn: '7d' },
-    }),
+  secret: process.env.JWT_SECRET || 'doctor-platform-secret',
+  signOptions: { expiresIn: '1d' },
+}),
 
     MailModule,
     NotificationModule,
