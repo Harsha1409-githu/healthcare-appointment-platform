@@ -1,11 +1,15 @@
 import { Navigate } from "react-router-dom";
 
-import Hero from "../components/Hero";
+import {
+  HomeHeader,
+  HomeSearch,
+} from "@/modules/home/components";
 import HomeSearchSuggestions from "../components/HomeSearchSuggestions";
 import HomeTabs from "../components/HomeTabs";
 import Testimonials from "../components/Testimonials";
 import { AppointmentSummaryCard } from "@/modules/appointments";
-import TryDocLogo from "../components/TryDocLogo";
+import { SearchBar } from "@/modules/search";
+import { NearbySection } from "@/modules/nearby";
 
 export default function Home() {
   const patientToken = localStorage.getItem("patientToken");
@@ -16,15 +20,31 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#f4fbff] overflow-x-hidden pb-28">
-      <div className="max-w-md mx-auto px-4 pt-4">
-        <TryDocLogo size={40} />
-      </div>
+      <HomeHeader />
 
-      <Hero />
+<SearchBar />
 
-      <AppointmentSummaryCard />
+<AppointmentSummaryCard />
 
       <HomeSearchSuggestions />
+
+      <NearbySection
+  type="DOCTOR"
+  title="Doctors Near You"
+  subtitle="Based on your selected location"
+/>
+
+<NearbySection
+  type="HOSPITAL"
+  title="Hospitals Near You"
+  subtitle="Trusted hospitals nearby"
+/>
+
+<NearbySection
+  type="LAB"
+  title="Labs Near You"
+  subtitle="Home collection and reports"
+/>
 
       <HomeTabs />
 

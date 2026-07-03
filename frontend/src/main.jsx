@@ -4,10 +4,13 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import "./index.css";
 import { Toaster } from "react-hot-toast";
+import { LocationProvider } from "@/modules/location";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <BrowserRouter>
-    <App />
+  <LocationProvider>
+  <App />
+</LocationProvider>
     <Toaster
   position="top-center"
   toastOptions={{

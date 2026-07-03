@@ -63,7 +63,8 @@ import { ConsultationModule } from './consultation/consultation.module';
 import { RecommendationModule } from './recommendation/recommendation.module';
 import { Recommendation } from './recommendation/recommendation.entity';
 import { RecommendationItem } from './recommendation/recommendation-item.entity';
-
+import { NearbyModule } from './nearby/nearby.module';
+import { SearchModule } from './search/search.module';
 
 @Module({
   imports: [
@@ -111,6 +112,7 @@ import { RecommendationItem } from './recommendation/recommendation-item.entity'
         Consultation,
          Recommendation,
   RecommendationItem,
+
    
       ],
 
@@ -143,6 +145,8 @@ import { RecommendationItem } from './recommendation/recommendation-item.entity'
     CheckInModule,
     ConsultationModule,
     RecommendationModule, 
+    NearbyModule,
+    SearchModule,
   ],
 
   controllers: [AppController],  // ✅ FIX

@@ -10,7 +10,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import DoctorProtectedRoute from "./components/DoctorProtectedRoute";
 import AdminProtectedRoute from "./components/AdminProtectedRoute";
 import HospitalProtectedRoute from "./components/HospitalProtectedRoute";
-
+import SearchPage from "@/modules/search/pages/SearchPage";
 import Home from "./pages/Home";
 import Doctors from "./pages/Doctors";
 import DoctorProfile from "./pages/DoctorProfile";
@@ -108,7 +108,7 @@ function App() {
           <Route path="/" element={<RootRedirect />} />
 <Route path="/home" element={<Home />} />
 <Route path="/welcome" element={<AuthLanding />} />
-          
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/doctors" element={<Doctors />} />
           <Route path="/hospitals" element={<Hospitals />} />
           <Route path="/lab-tests" element={<LabTests />} />
