@@ -9,6 +9,7 @@ export default function SummaryCard({
   items = [],
   itemLimit = 3,
   status,
+  state,
   badge,
   to = "#",
   actionLabel = "View",
@@ -19,9 +20,10 @@ export default function SummaryCard({
 
   return (
     <Link
-      to={to}
-      className={`block rounded-3xl border border-slate-100 bg-slate-50 p-3 transition active:scale-95 ${className}`}
-    >
+  to={to}
+  state={state}
+  className={`block rounded-3xl border border-slate-100 bg-slate-50 p-3 transition active:scale-95 ${className}`}
+>
       <div className="flex items-start gap-3">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-cyan-600">
           {Icon && <Icon size={21} />}

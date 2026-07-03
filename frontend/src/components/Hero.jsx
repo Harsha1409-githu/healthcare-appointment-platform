@@ -9,15 +9,12 @@ import {
   Building2,
   UserRound,
 } from "lucide-react";
+import {
+  LocationBottomSheet,
+  useLocation,
+} from "@/modules/location";
 
-const locationSuggestions = [
-  { area: "Use current location", city: "", current: true },
-  { area: "Chennai", city: "Chennai" },
-  { area: "Bangalore", city: "Bangalore" },
-  { area: "Hyderabad", city: "Hyderabad" },
-  { area: "Mumbai", city: "Mumbai" },
-  { area: "Delhi", city: "Delhi" },
-];
+
 
 const searchSuggestions = [
   { title: "Cardiology", type: "Speciality", icon: Stethoscope },
@@ -34,7 +31,8 @@ const searchSuggestions = [
 export default function Hero() {
   const navigate = useNavigate();
   const boxRef = useRef(null);
-
+  const trydocLocation = useLocation();
+const [showCitySelector, setShowCitySelector] = useState(false);
   const patient =
     JSON.parse(localStorage.getItem("patientUser") || "null") ||
     JSON.parse(localStorage.getItem("user") || "null");
@@ -43,12 +41,10 @@ export default function Hero() {
     localStorage.getItem("selectedProfile") || "null"
   );
 
-  const [location, setLocation] = useState(
-    localStorage.getItem("selectedCity") || patient?.city || "Chennai"
-  );
+ const location = trydocLocation.city || patient?.city || "Chennai";
   const [search, setSearch] = useState("");
   const [dropdown, setDropdown] = useState(null);
-  const [detecting, setDetecting] = useState(false);
+  
 
   useEffect(() => {
     const close = (e) => {
@@ -76,47 +72,9 @@ export default function Hero() {
   );
 
   const useMyLocation = () => {
-    if (!navigator.geolocation) {
-      alert("Location is not supported");
-      return;
-    }
-
-    setDetecting(true);
-
-    navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        const { latitude, longitude } = position.coords;
-
-        try {
-          const res = await fetch(
-            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`
-          );
-
-          const data = await res.json();
-
-          const city =
-            data.address?.city ||
-            data.address?.town ||
-            data.address?.village ||
-            data.address?.county ||
-            "Chennai";
-
-          setLocation(city);
-          localStorage.setItem("selectedCity", city);
-          setDropdown(null);
-        } catch (error) {
-          console.error(error);
-          alert("Unable to detect location");
-        } finally {
-          setDetecting(false);
-        }
-      },
-      () => {
-        setDetecting(false);
-        alert("Please allow location permission");
-      }
-    );
-  };
+  trydocLocation.detectLocation();
+  setShowCitySelector(false);
+};
 
   const submitSearch = (e) => {
     e.preventDefault();
@@ -163,7 +121,7 @@ export default function Hero() {
 
           <button
   type="button"
-  onClick={() => setDropdown("location")}
+  onClick={() => setShowCitySelector(true)}
   className="mt-2 flex items-center gap-1.5"
 >
   <MapPin
@@ -191,54 +149,7 @@ export default function Hero() {
   </svg>
 </button>
 
-          {dropdown === "location" && (
-            <div className="absolute left-0 right-0 top-[104px] z-50 bg-white rounded-2xl border border-slate-100 shadow-xl overflow-hidden">
-              {locationSuggestions.map((item) => (
-                <button
-                  key={item.area}
-                  type="button"
-                  onClick={() => {
-                    if (item.current) {
-                      useMyLocation();
-                      return;
-                    }
-
-                    setLocation(item.city);
-                    localStorage.setItem("selectedCity", item.city);
-                    setDropdown(null);
-                  }}
-                  className="w-full flex items-center gap-3 px-4 py-3 border-b border-slate-100 last:border-b-0 text-left active:bg-slate-50"
-                >
-                  <div className="w-9 h-9 rounded-xl bg-cyan-50 flex items-center justify-center">
-                    {item.current ? (
-                      <Navigation
-                        size={17}
-                        className={`text-cyan-600 ${
-                          detecting ? "animate-pulse" : ""
-                        }`}
-                      />
-                    ) : (
-                      <MapPin size={17} className="text-cyan-600" />
-                    )}
-                  </div>
-
-                  <div>
-                    <p className="text-sm font-black text-slate-800">
-                      {item.current
-                        ? detecting
-                          ? "Detecting location..."
-                          : "Use current location"
-                        : item.area}
-                    </p>
-
-                    {!item.current && (
-                      <p className="text-xs text-slate-500">India</p>
-                    )}
-                  </div>
-                </button>
-              ))}
-            </div>
-          )}
+         
 
           <form onSubmit={submitSearch} className="mt-4 relative">
             <div className="flex items-center gap-3 bg-white border border-slate-200 rounded-2xl px-4 py-4 shadow-sm">
@@ -307,6 +218,22 @@ export default function Hero() {
           </form>
         </div>
       </div>
+
+      {showCitySelector && (
+  <LocationBottomSheet
+  open={showCitySelector}
+  city={trydocLocation.city}
+  loading={trydocLocation.loading}
+  onClose={() => setShowCitySelector(false)}
+  onDetect={() => {
+    trydocLocation.detectLocation();
+    setShowCitySelector(false);
+  }}
+  onSelectCity={(city) => {
+    trydocLocation.setCity(city);
+  }}
+/>
+)}
     </section>
   );
 }
