@@ -131,17 +131,21 @@ export default function PatientRecommendationsPage() {
 
   return (
     <SummaryCard
-      key={summary.service}
-      icon={meta.icon}
-      title={summary.title}
-      subtitle={summary.subtitle}
-      items={summary.items}
-      itemLimit={3}
-      status={summary.status}
-      badge={meta.badge}
-      actionLabel={summary.action}
-      to={summary.route}
-    />
+  key={summary.service}
+  icon={meta.icon}
+  title={summary.title}
+  subtitle={summary.subtitle}
+  items={summary.items}
+  itemLimit={3}
+  status={summary.status}
+  badge={meta.badge}
+  actionLabel={summary.action}
+  to={summary.route}
+  state={{
+    bookingSource: "recommendation",
+    recommendation: summary,
+  }}
+/>
   );
 })}
             </div>

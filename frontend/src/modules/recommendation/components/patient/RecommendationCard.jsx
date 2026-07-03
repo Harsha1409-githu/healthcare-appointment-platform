@@ -33,6 +33,11 @@ const ROUTES = {
 export default function RecommendationCard({ recommendation }) {
   const service = recommendation.service || "LAB_TEST";
 
+  const route =
+    service === "LAB_TEST"
+      ? `/patient/lab-tests?recommendationId=${recommendation.id}`
+      : ROUTES[service] || "/patient/recommendations";
+
   return (
     <SummaryCard
       icon={ICONS[service] || FlaskConical}
@@ -44,7 +49,11 @@ export default function RecommendationCard({ recommendation }) {
       badge={BADGES[service]}
       status={recommendation.status}
       actionLabel={ACTIONS[service] || "View"}
-      to={ROUTES[service] || "/patient/recommendations"}
+      to={route}
+      state={{
+        bookingSource: "recommendation",
+        recommendation,
+      }}
     />
   );
 }
