@@ -6,30 +6,21 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const actionLabels = {
-  DOCTOR: "Book Appointment",
-  HOSPITAL: "View Doctors",
-  LAB: "Book Tests",
-  PHARMACY: "Order Medicines",
-  RADIOLOGY: "Book Scan",
-};
-
-const actionRoutes = {
-  DOCTOR: "/doctors",
-  HOSPITAL: "/hospitals",
-  LAB: "/patient/lab-tests",
-  PHARMACY: "/patient/pharmacy",
-  RADIOLOGY: "/patient/radiology",
-};
-
 export default function ProviderBottomBar({ provider }) {
   const fee = provider?.meta?.fee || provider?.consultationFee || 800;
+  const slots = provider?.slots || [];
+  const firstSlot = slots[0];
 
   const actionLabel =
-    provider?.actionLabel || actionLabels[provider?.type] || "Continue";
+    provider?.actionLabel ||
+    (provider?.type === "DOCTOR" ? "Book Appointment" : "Continue");
 
-  const actionRoute =
-    provider?.route || actionRoutes[provider?.type] || "/home";
+  const consultType = provider?.consultType || "IN_PERSON";
+
+const actionRoute =
+  provider?.type === "DOCTOR" && firstSlot
+    ? `/book/${provider.id}/${firstSlot.id}?type=${consultType}`
+    : provider?.route || "/home";
 
   const openMaps = () => {
     const query = encodeURIComponent(
@@ -74,13 +65,22 @@ export default function ProviderBottomBar({ provider }) {
             </button>
           </div>
 
-          <Link
-            to={actionRoute}
-            className="flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-cyan-600 px-4 text-sm font-black text-white active:scale-95"
-          >
-            <MessageCircle size={17} />
-            {actionLabel}
-          </Link>
+          {firstSlot || provider?.type !== "DOCTOR" ? (
+            <Link
+              to={actionRoute}
+              className="flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-cyan-600 px-4 text-sm font-black text-white active:scale-95"
+            >
+              <MessageCircle size={17} />
+              {actionLabel}
+            </Link>
+          ) : (
+            <button
+              disabled
+              className="flex h-12 flex-1 items-center justify-center rounded-2xl bg-slate-300 px-4 text-sm font-black text-white"
+            >
+              No Slots
+            </button>
+          )}
         </div>
       </div>
     </div>
