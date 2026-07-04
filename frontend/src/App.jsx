@@ -27,7 +27,7 @@ import ChangePassword from "./pages/ChangePassword";
 import Notifications from "./pages/Notifications";
 import VideoCall from "./pages/VideoCall";
 import VideoConsult from "./pages/VideoConsult";
-
+import { ProviderDetail } from "@/modules/provider";
 import Account from "./pages/Account";
 import AuthLanding from "./pages/AuthLanding";
 import OtpLogin from "./pages/OtpLogin";
@@ -113,7 +113,10 @@ function App() {
           <Route path="/hospitals" element={<Hospitals />} />
           <Route path="/lab-tests" element={<LabTests />} />
           <Route path="/video-consult" element={<VideoConsult />} />
-          
+           <Route
+  path="/provider/:type/:id"
+  element={<ProviderDetail />}
+/>
           <Route path="/doctor/:id" element={<DoctorProfile />} />
           <Route path="/account" element={<Account />} />
           <Route path="/otp-login" element={<OtpLogin />} />
@@ -225,6 +228,7 @@ function App() {
   <Route path="dashboard" element={<Dashboard />} />
   <Route path="/patient/my-care" element={<MyCarePage />} />
   <Route path="success" element={<SuccessPage />} />
+ 
   <Route path="appointments" element={<PatientAppointmentsPage />} />
   <Route
   path="appointments/:id"
