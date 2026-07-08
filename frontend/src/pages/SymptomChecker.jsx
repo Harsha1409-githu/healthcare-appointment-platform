@@ -388,7 +388,7 @@ function RecommendedDoctor({ doctor, navigate }) {
       </div>
 
       <button
-        onClick={() => navigate(`/doctor/${doctor.id}`)}
+        onClick={() => navigate(`/provider/doctor/${doctor.id}`)}
         className="mt-3 w-full bg-cyan-600 text-white py-3 rounded-2xl font-black active:scale-95 transition"
       >
         View & Book

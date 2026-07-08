@@ -221,7 +221,7 @@ function DoctorCard({ doctor }) {
 
   return (
     <Link
-      to={`/doctor/${doctor.id}`}
+      to={`/provider/doctor/${doctor.id}`}
       className="shrink-0 w-56 bg-white border border-slate-100 rounded-3xl p-3 shadow-sm active:scale-95 transition"
     >
       <div className="flex items-start gap-3">

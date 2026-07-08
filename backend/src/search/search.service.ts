@@ -51,7 +51,7 @@ export class SearchService {
         type: 'DOCTOR',
         title: doctor.doctorName,
         subtitle: doctor.specialization,
-        route: `/doctor/${doctor.id}`,
+        route: `/provider/doctor/${doctor.id}`,
       })),
 
       hospitals: hospitals.map((hospital) => ({
@@ -59,7 +59,7 @@ export class SearchService {
         type: 'HOSPITAL',
         title: hospital.hospitalName,
         subtitle: hospital.city,
-        route: `/hospitals`,
+        route: `/provider/hospital/${hospital.id}`,
       })),
 
       labs: mockLabs(query),

@@ -188,7 +188,7 @@ function DoctorRow({ doctor }) {
   return (
     <div className="bg-slate-50 border border-slate-100 rounded-2xl p-3">
       <Link
-        to={`/doctor/${doctor.id}`}
+        to={`/provider/doctor/${doctor.id}`}
         className="flex items-center gap-3 active:scale-[0.99]"
       >
         {doctor.profileImage ? (

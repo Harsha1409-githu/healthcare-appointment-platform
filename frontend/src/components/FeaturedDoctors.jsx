@@ -53,7 +53,7 @@ export default function FeaturedDoctors() {
             {doctors.map((doctor) => (
               <Link
                 key={doctor.id}
-                to={`/doctor/${doctor.id}`}
+                to={`/provider/doctor/${doctor.id}`}
                 className="bg-white border border-slate-100 rounded-2xl p-3 text-center shadow-sm active:scale-95 transition"
               >
                 {doctor.profileImage ? (

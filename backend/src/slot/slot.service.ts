@@ -26,26 +26,28 @@ export class SlotService {
 
     if (!doctor) throw new NotFoundException('Doctor not found');
 
-    const availability = await this.availabilityRepo.find({
-      where: { doctor: { id: doctorId } },
-    });
-
-    if (!availability.length) {
-      throw new NotFoundException('No availability found');
-    }
-
     const normalizedDate = new Date(date).toISOString().split('T')[0];
+    
 
-    const existingSlots = await this.slotRepo.find({
-      where: {
-        doctor: { id: doctorId },
-        date: normalizedDate,
-      },
-    });
+const dayOfWeek = new Date(normalizedDate)
+  .toLocaleDateString("en-US", {
+    weekday: "long",
+  })
+  .toUpperCase();
 
-    const existingKeys = new Set(
-      existingSlots.map((slot) => `${slot.date}-${slot.startTime}`),
-    );
+  await this.slotRepo.delete({
+  doctor: { id: doctorId },
+  date: normalizedDate,
+});
+
+const availability = await this.availabilityRepo.find({
+  where: {
+    doctor: { id: doctorId },
+    dayOfWeek,
+  },
+});
+
+  const existingKeys = new Set<string>();
 
     const slotsToCreate: Slot[] = [];
 
@@ -83,7 +85,7 @@ export class SlotService {
     if (!slotsToCreate.length) {
       return {
         message: 'Slots already generated',
-        count: existingSlots.length,
+        
       };
     }
 

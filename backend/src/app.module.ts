@@ -65,6 +65,7 @@ import { Recommendation } from './recommendation/recommendation.entity';
 import { RecommendationItem } from './recommendation/recommendation-item.entity';
 import { NearbyModule } from './nearby/nearby.module';
 import { SearchModule } from './search/search.module';
+import { AvailabilityEngineModule } from './availability-engine/availability-engine.module';
 
 @Module({
   imports: [
@@ -147,6 +148,7 @@ import { SearchModule } from './search/search.module';
     RecommendationModule, 
     NearbyModule,
     SearchModule,
+    AvailabilityEngineModule,
   ],
 
   controllers: [AppController],  // ✅ FIX

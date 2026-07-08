@@ -355,7 +355,7 @@ function DoctorCard({ doc }) {
         </div>
 
         <Link
-          to={`/doctor/${doc.id}`}
+          to={`/provider/doctor/${doc.id}`}
           className="w-full flex items-center justify-center gap-2 bg-cyan-600 text-white py-3 rounded-2xl font-black text-sm active:scale-95 transition"
         >
           <CalendarCheck size={17} />

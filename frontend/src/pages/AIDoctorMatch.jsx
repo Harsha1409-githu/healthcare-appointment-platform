@@ -398,7 +398,7 @@ function DoctorCard({ doctor }) {
       </div>
 
       <Link
-        to={`/doctor/${doctor.id}`}
+        to={`/provider/doctor/${doctor.id}`}
         className="mt-3 w-full bg-cyan-600 text-white py-3 rounded-2xl font-black active:scale-95 transition flex items-center justify-center gap-2"
       >
         View & Book

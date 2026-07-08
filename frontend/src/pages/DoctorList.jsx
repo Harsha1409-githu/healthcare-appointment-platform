@@ -310,7 +310,7 @@ function DoctorMobileCard({ doc }) {
       </div>
 <div className="grid grid-cols-3 gap-2 mt-3">
   <Link
-    to={`/doctor/${doc.id}`}
+    to={`/provider/doctor/${doc.id}`}
     className="border border-slate-200 text-slate-700 py-3 rounded-2xl text-xs font-black text-center"
   >
     Profile

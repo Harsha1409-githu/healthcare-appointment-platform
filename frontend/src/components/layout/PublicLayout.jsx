@@ -6,7 +6,16 @@ import Navbar from "../Navbar";
 import MobileBottomNav from "../MobileBottomNav";
 
 export default function PublicLayout() {
-  const location = useLocation();
+ const location = useLocation();
+
+const hideBottomNav = [
+  "/provider",
+  "/booking",
+  "/payment",
+  "/chat",
+  "/video-call",
+].some(route => location.pathname.startsWith(route));
+  
   const navigate = useNavigate();
 
 
@@ -21,7 +30,7 @@ export default function PublicLayout() {
         <Outlet />
       </main>
 
-      <MobileBottomNav />
+      {!hideBottomNav && <MobileBottomNav />}
     </div>
   );
 }

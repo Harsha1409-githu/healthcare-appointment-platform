@@ -101,7 +101,7 @@ export default function DoctorCard({ doctor }) {
       <div className="grid grid-cols-2 gap-2 mt-3">
         <button
           type="button"
-          onClick={() => navigate(`/doctor/${doctor.id}`)}
+          onClick={() => navigate(`/provider/doctor/${doctor.id}`)}
           className="border border-cyan-600 text-cyan-700 py-3 rounded-2xl text-sm font-black active:scale-95 transition"
         >
           View Profile
@@ -109,7 +109,7 @@ export default function DoctorCard({ doctor }) {
 
         <button
           type="button"
-          onClick={() => navigate(`/doctor/${doctor.id}`)}
+          onClick={() => navigate(`/provider/doctor/${doctor.id}`)}
           className="bg-cyan-600 text-white py-3 rounded-2xl text-sm font-black active:scale-95 transition flex items-center justify-center gap-1.5"
         >
           Book

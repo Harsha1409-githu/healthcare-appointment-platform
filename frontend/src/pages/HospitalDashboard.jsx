@@ -374,7 +374,7 @@ function AppointmentItem({ item }) {
 function DoctorItem({ doctor }) {
   return (
     <Link
-      to={`/doctor/${doctor.id}`}
+      to={`/provider/doctor/${doctor.id}`}
       className="flex items-center gap-3 bg-slate-50 border border-slate-100 rounded-2xl p-3 active:scale-[0.98] transition"
     >
       <img

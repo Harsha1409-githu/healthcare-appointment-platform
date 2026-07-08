@@ -5,7 +5,7 @@ import PatientLayout from "./components/layout/PatientLayout";
 import DoctorLayout from "./components/layout/DoctorLayout";
 import AdminLayout from "./components/layout/AdminLayout";
 import HospitalLayout from "./components/HospitalLayout";
-
+import ReviewBooking from "./modules/booking/pages/ReviewBooking";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DoctorProtectedRoute from "./components/DoctorProtectedRoute";
 import AdminProtectedRoute from "./components/AdminProtectedRoute";
@@ -14,9 +14,9 @@ import SearchPage from "@/modules/search/pages/SearchPage";
 import Home from "./pages/Home";
 import Doctors from "./pages/Doctors";
 import DoctorProfile from "./pages/DoctorProfile";
-
+import ProviderSlots from "./modules/booking/pages/ProviderSlots";
 import SuccessPage from "./pages/SuccessPage";
-
+import PatientDetails from "./modules/booking/pages/PatientDetails";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
@@ -49,12 +49,12 @@ import {
   PatientAppointmentsPage,
 } from "@/modules/appointments";
 
-
+import PaymentPage from "./modules/booking/pages/PaymentPage";
 import HospitalLogin from "./pages/HospitalLogin";
 import HospitalDashboard from "./pages/HospitalDashboard";
 import HospitalDoctors from "./pages/HospitalDoctors";
 import HospitalAvailability from "./pages/HospitalAvailability";
-
+import BookingSuccess from "./modules/booking/pages/BookingSuccess";
 import HospitalProfile from "./pages/HospitalProfile";
 import HospitalAnalytics from "./pages/HospitalAnalytics";
 import HospitalRegister from "./pages/HospitalRegister";
@@ -116,6 +116,26 @@ function App() {
            <Route
   path="/provider/:type/:id"
   element={<ProviderDetail />}
+/>
+<Route
+  path="/provider/doctor/:id/slots"
+  element={<ProviderSlots />}
+/>
+<Route
+  path="/provider/doctor/:id/patient"
+  element={<PatientDetails />}
+/>
+<Route
+  path="/provider/doctor/:id/review"
+  element={<ReviewBooking />}
+/>
+<Route
+  path="/payment"
+  element={<PaymentPage />}
+/>
+<Route
+  path="/booking-success"
+  element={<BookingSuccess />}
 />
           <Route path="/doctor/:id" element={<DoctorProfile />} />
           <Route path="/account" element={<Account />} />
